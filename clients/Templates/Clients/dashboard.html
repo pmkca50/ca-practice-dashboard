@@ -1,0 +1,20 @@
+<h2 class="text-xl font-bold mb-4">Pending Compliances</h2>
+<div class="grid grid-cols-1 gap-4">
+    {% for alert in alerts %}
+    <div class="bg-white p-4 rounded shadow border-l-8 {% if alert.status == 'Critical' %}border-red-500{% else %}border-yellow-400{% endif %} flex justify-between items-center">
+        <div>
+            <h3 class="font-bold text-lg">{{ alert.client_name }}</h3>
+            <p class="text-gray-600">{{ alert.task }} | Due: {{ alert.due_date }}</p>
+            <p class="text-sm {% if alert.days_left < 0 %}text-red-600 font-bold{% endif %}">
+                {% if alert.days_left < 0 %} Overdue by {{ alert.days_left|stringformat:"i"|slice:"1:" }} days 
+                {% else %} {{ alert.days_left }} days remaining {% endif %}
+            </p>
+        </div>
+        <div class="flex space-x-2">
+            <a href="{{ alert.whatsapp }}" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-600">
+                Send WhatsApp
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
